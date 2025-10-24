@@ -24,6 +24,7 @@ const NOTIFICATION_TYPES = {
 	DISCORD: "discord",
 	TELEGRAM: "telegram",
 	WEBHOOK: "webhook",
+	MATRIX: "matrix",
 };
 
 // Define constants for field IDs
@@ -32,6 +33,9 @@ const FIELD_IDS = {
 	TOKEN: "token",
 	CHAT_ID: "chatId",
 	URL: "url",
+	HOMESERVER_URL: "homeserverUrl",
+	ACCESS_TOKEN: "accessToken",
+	ROOM_ID: "roomId",
 };
 
 const NotificationIntegrationModal = ({
@@ -69,6 +73,7 @@ const NotificationIntegrationModal = ({
 		{
 			id: NOTIFICATION_TYPES.SLACK,
 			label: t("notifications.slack.label"),
+			icon: "/images/slack.svg",
 			description: t("notifications.slack.description"),
 			fields: [
 				{
@@ -82,6 +87,7 @@ const NotificationIntegrationModal = ({
 		{
 			id: NOTIFICATION_TYPES.DISCORD,
 			label: t("notifications.discord.label"),
+			icon: "/images/discord.svg",
 			description: t("notifications.discord.description"),
 			fields: [
 				{
@@ -95,6 +101,7 @@ const NotificationIntegrationModal = ({
 		{
 			id: NOTIFICATION_TYPES.TELEGRAM,
 			label: t("notifications.telegram.label"),
+			icon: "/images/telegram.svg",
 			description: t("notifications.telegram.description"),
 			fields: [
 				{
@@ -114,12 +121,39 @@ const NotificationIntegrationModal = ({
 		{
 			id: NOTIFICATION_TYPES.WEBHOOK,
 			label: t("notifications.webhook.label"),
+			icon: "/images/webhook.svg",
 			description: t("notifications.webhook.description"),
 			fields: [
 				{
 					id: FIELD_IDS.URL,
 					label: t("notifications.webhook.urlLabel"),
 					placeholder: t("notifications.webhook.urlPlaceholder"),
+					type: "text",
+				},
+			],
+		},
+		{
+			id: NOTIFICATION_TYPES.MATRIX,
+			label: t("notifications.matrix.label"),
+			icon: "/images/matrix.svg",
+			description: t("notifications.matrix.description"),
+			fields: [
+				{
+					id: FIELD_IDS.HOMESERVER_URL,
+					label: t("notifications.matrix.homeserverUrlLabel"),
+					placeholder: t("notifications.matrix.homeserverUrlPlaceholder"),
+					type: "text",
+				},
+				{
+					id: FIELD_IDS.ACCESS_TOKEN,
+					label: t("notifications.matrix.accessTokenLabel"),
+					placeholder: t("notifications.matrix.accessTokenPlaceholder"),
+					type: "text",
+				},
+				{
+					id: FIELD_IDS.ROOM_ID,
+					label: t("notifications.matrix.roomIdLabel"),
+					placeholder: t("notifications.matrix.roomIdPlaceholder"),
 					type: "text",
 				},
 			],
@@ -287,6 +321,14 @@ const NotificationIntegrationModal = ({
 						notificationObject.config.webhookUrl =
 							integrations[getFieldKey(type.id, "url")];
 						break;
+					case "matrix":
+						notificationObject.config.homeserverUrl =
+							integrations[getFieldKey(type.id, "homeserverUrl")];
+						notificationObject.config.accessToken =
+							integrations[getFieldKey(type.id, "accessToken")];
+						notificationObject.config.roomId =
+							integrations[getFieldKey(type.id, "roomId")];
+						break;
 				}
 
 				filteredNotifications.push(notificationObject);
@@ -346,6 +388,7 @@ const NotificationIntegrationModal = ({
 							{activeNotificationTypes.map((type) => (
 								<Tab
 									key={type.id}
+									icon={<img src={type.icon} alt={type.label} width="24" height="24" />}
 									label={type.label}
 									orientation="vertical"
 									disableRipple

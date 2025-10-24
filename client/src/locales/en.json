@@ -77,6 +77,17 @@
 			"urlPlaceholder": "https://your-server.com/webhook",
 			"urlRequired": "Webhook URL is required"
 		},
+		"matrix": {
+			"label": "Matrix",
+			"description": "To enable Matrix notifications, you need to provide your homeserver URL, an access token, and the room ID.",
+			"homeserverUrlLabel": "Homeserver URL",
+			"homeserverUrlPlaceholder": "https://matrix.org",
+			"accessTokenLabel": "Access Token",
+			"accessTokenPlaceholder": "syt_...",
+			"roomIdLabel": "Room ID",
+			"roomIdPlaceholder": "!...",
+			"fieldsRequired": "All fields are required"
+		},
 		"testNotificationDevelop": "Test notification 2",
 		"integrationButton": "Notification Integration",
 		"testSuccess": "Test notification sent successfully!",
